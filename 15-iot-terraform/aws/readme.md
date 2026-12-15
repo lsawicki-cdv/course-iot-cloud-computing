@@ -83,13 +83,28 @@ The Terraform files:
 2. Click the **CloudShell** icon (>_) in the top navigation bar
 3. Use **Bash** (recommended) or **PowerShell** (`pwsh`) - the Terraform commands are the same in both
 
-AWS CloudShell is already authenticated with your AWS account, but Terraform isn't pre-installed. **Install it into your home directory** (it stays there between CloudShell sessions):
+AWS CloudShell is already authenticated with your AWS account, but Terraform isn't pre-installed. The home directory of CloudShell has only **1 GB**, and the AWS provider that `terraform init` downloads takes several hundred MB, so **install Terraform and keep its downloads in `/tmp`** (outside the home directory, with more space):
 
 ```bash
-curl -o terraform.zip https://releases.hashicorp.com/terraform/1.16.1/terraform_1.16.1_linux_amd64.zip
-mkdir -p ~/bin
-unzip -o terraform.zip terraform -d ~/bin
-rm terraform.zip
+curl -o /tmp/terraform.zip https://releases.hashicorp.com/terraform/1.16.1/terraform_1.16.1_linux_amd64.zip
+unzip -o /tmp/terraform.zip terraform -d /tmp/bin
+rm /tmp/terraform.zip
+```
+
+Add Terraform to your path and move the Terraform data directory (`.terraform`, where the providers go) to `/tmp`:
+
+**Option A: Bash (recommended)**
+
+```bash
+export PATH=/tmp/bin:$PATH
+export TF_DATA_DIR=/tmp/terraform-15
+```
+
+**Option B: PowerShell**
+
+```powershell
+$env:PATH="/tmp/bin:$env:PATH"
+$env:TF_DATA_DIR="/tmp/terraform-15"
 ```
 
 Verify the installation:
@@ -98,7 +113,9 @@ Verify the installation:
 terraform version
 ```
 
-You should see `Terraform v1.16.1`. If you get `command not found`, add the directory to your path: `export PATH=$HOME/bin:$PATH` (Bash) or `$env:PATH="$HOME/bin:$env:PATH"` (PowerShell).
+You should see `Terraform v1.16.1`.
+
+**`/tmp` is deleted when CloudShell ends the session** (after about 20-30 minutes without activity). The repository, the Terraform state (`terraform.tfstate`) and the device certificate files stay in your home directory, so nothing about your deployment is lost: after reopening CloudShell, repeat this step, go back to the exercise directory and run `terraform init` again (Step 9).
 
 ### Step 2: Get the Terraform Files
 
@@ -436,9 +453,13 @@ The common Terraform problems are in [Common Troubleshooting](../../14-iaas-terr
 
 - **Your account may be limited to some regions** (for example by a policy of your organization): Use an allowed region with `-var region=<region>` in **every** `plan`, `apply` and `plan -destroy`, for example `terraform plan -var region=eu-north-1 -out main.tfplan`. Use the same region in the `--region` of the `aws s3` commands
 
-### `terraform: command not found` after reopening CloudShell
+### `terraform: command not found` or "Inconsistent dependency lock file" after reopening CloudShell
 
-- **Add the install directory to your path**: `export PATH=$HOME/bin:$PATH` (Bash) or `$env:PATH="$HOME/bin:$env:PATH"` (PowerShell). If `~/bin/terraform` is gone, repeat Step 1
+- **CloudShell deleted `/tmp`**: Repeat Step 1 (install and both `export` lines), then run `terraform init` in the exercise directory. Your state is in the home directory, so `plan` and `destroy` still see your resources
+
+### `terraform init` fails with "no space left on device"
+
+- **The providers went to your home directory** (1 GB): Set `TF_DATA_DIR` as in Step 1, delete the `.terraform` directory of the exercise (`rm -rf .terraform`) and run `terraform init` again
 
 ### No objects in S3
 

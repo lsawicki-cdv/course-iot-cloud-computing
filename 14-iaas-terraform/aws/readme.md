@@ -77,13 +77,28 @@ Before starting, ensure you have:
 2. Click the **CloudShell** icon (>_) in the top navigation bar
 3. Use **Bash** (recommended) or **PowerShell** (`pwsh`) - all commands below work the same in both
 
-AWS CloudShell is already authenticated with your AWS account, but Terraform isn't pre-installed. **Install it into your home directory** (it stays there between CloudShell sessions):
+AWS CloudShell is already authenticated with your AWS account, but Terraform isn't pre-installed. The home directory of CloudShell has only **1 GB**, and the AWS provider that `terraform init` downloads takes several hundred MB, so **install Terraform and keep its downloads in `/tmp`** (outside the home directory, with more space):
 
 ```bash
-curl -o terraform.zip https://releases.hashicorp.com/terraform/1.16.1/terraform_1.16.1_linux_amd64.zip
-mkdir -p ~/bin
-unzip -o terraform.zip terraform -d ~/bin
-rm terraform.zip
+curl -o /tmp/terraform.zip https://releases.hashicorp.com/terraform/1.16.1/terraform_1.16.1_linux_amd64.zip
+unzip -o /tmp/terraform.zip terraform -d /tmp/bin
+rm /tmp/terraform.zip
+```
+
+Add Terraform to your path and move the Terraform data directory (`.terraform`, where the providers go) to `/tmp`:
+
+**Option A: Bash (recommended)**
+
+```bash
+export PATH=/tmp/bin:$PATH
+export TF_DATA_DIR=/tmp/terraform-14
+```
+
+**Option B: PowerShell**
+
+```powershell
+$env:PATH="/tmp/bin:$env:PATH"
+$env:TF_DATA_DIR="/tmp/terraform-14"
 ```
 
 **Verify Terraform installation:**
@@ -92,7 +107,9 @@ rm terraform.zip
 terraform version
 ```
 
-You should see `Terraform v1.16.1`. If you get `command not found`, add the directory to your path: `export PATH=$HOME/bin:$PATH` (Bash) or `$env:PATH="$HOME/bin:$env:PATH"` (PowerShell).
+You should see `Terraform v1.16.1`.
+
+**`/tmp` is deleted when CloudShell ends the session** (after about 20-30 minutes without activity). The repository and the Terraform state (`terraform.tfstate`) stay in your home directory, so nothing about your deployment is lost: after reopening CloudShell, repeat this step, go back to the exercise directory and run `terraform init` again (Step 7).
 
 ### Step 2: Get the Terraform Files
 
@@ -405,6 +422,14 @@ aws ec2 describe-vpcs --region eu-west-2 --filters "Name=tag:Project,Values=terr
 ## Troubleshooting
 
 The common Terraform problems (init, references, state, web server, SSH) are in [Common Troubleshooting](../terraform-basics.md#common-troubleshooting). AWS-specific ones:
+
+### `terraform: command not found` or "Inconsistent dependency lock file" after reopening CloudShell
+
+- **CloudShell deleted `/tmp`**: Repeat Step 1 (install and both `export` lines), then run `terraform init` in the exercise directory. Your state is in the home directory, so `plan` and `destroy` still see your resources
+
+### `terraform init` fails with "no space left on device"
+
+- **The providers went to your home directory** (1 GB): Set `TF_DATA_DIR` as in Step 1, delete the `.terraform` directory of the exercise (`rm -rf .terraform`) and run `terraform init` again
 
 ### Plan fails with "No valid credential sources found"
 
