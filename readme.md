@@ -39,6 +39,7 @@ Exercises with an AWS version:
 - 14 - Virtual machine with Terraform (Azure VM / Amazon EC2, with a shared Terraform module and cloud-init script)
 - 15 - IoT message routing with Terraform (IoT Hub + Blob Storage / IoT Core rule + S3, with shared Terraform modules)
 - 16 - IoT device certificates (IoT Hub X.509 / IoT Core, own certificate registered without a CA)
+- 18 - TimescaleDB on a virtual machine with Terraform (Azure VM / Amazon EC2, with a shared Docker Compose stack)
 
 ## Remote development over SSH using Visual Studio Code
 
