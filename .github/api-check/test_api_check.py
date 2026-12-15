@@ -1453,7 +1453,7 @@ def test_workflow_permissions_and_triggers():
 def test_workflow_jobs_timeouts_and_runner():
     jobs = workflow()['jobs']
     assert set(jobs) == {'azure', 'aws'}
-    assert (jobs['azure']['timeout-minutes'], jobs['aws']['timeout-minutes']) == (60, 180)
+    assert (jobs['azure']['timeout-minutes'], jobs['aws']['timeout-minutes']) == (60, 210)
     assert all(job['runs-on'] == 'ubuntu-latest' for job in jobs.values())
 
 
