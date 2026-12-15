@@ -1,13 +1,13 @@
 variable "region" {
   type        = string
-  default     = "eu-west-2"
+  default     = "eu-north-1"
   description = "AWS region of all resources."
 }
 
 variable "instance_type" {
   type        = string
   default     = "t3.micro"
-  description = "Size of the VM (1 GB RAM, Free Tier eligible on accounts created after July 2025). On a legacy account where t3.micro is not Free Tier, use t2.micro. If the VM runs out of memory, use t3.small (2 GB RAM): free on accounts created after July 2025 (paid from credits), about $0.02/h on legacy accounts."
+  description = "Size of the VM (1 GB RAM, Free Tier eligible in eu-north-1). If the VM runs out of memory, use t3.small (2 GB RAM): free on accounts created after July 2025 (paid from credits), about $0.02/h on legacy accounts."
 }
 
 variable "allowed_cidr" {
