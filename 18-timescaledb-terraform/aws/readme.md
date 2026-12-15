@@ -15,7 +15,7 @@
 | Azure CLI | AWS CLI |
 | UK South (`uksouth`) | Europe (Stockholm) (`eu-north-1`) |
 
-**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region. If your account is limited to other regions (for example by your organization or a new AWS account with a selected Region), add `-var region=<region>` to **every** `terraform plan` and `terraform apply` that takes `-var` (Step 1, Troubleshooting and Cleanup), and change the region in the `aws` check commands too (the one below and the ones in Cleanup). A plan without it targets `eu-north-1` and can leave your resources running in the other region. The VM is a `t3.micro`, which is Free Tier eligible in `eu-north-1`: 750 hours per month on accounts with the legacy Free Tier, or paid from your Free Tier credits on accounts created after July 2025. Check it for your account with `aws ec2 describe-instance-types --region eu-north-1 --filters Name=free-tier-eligible,Values=true --query "InstanceTypes[].InstanceType"`. The 30 GB disk is within the Free Tier limit, and the VM's public IPv4 address can cost about $0.005 per hour. The Terraform configuration sets the CPU credits of the instance to `standard`, so a long job is slowed down instead of billed. Delete all resources at the end of the exercise (see Cleanup).
+**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region. If your account is limited to other regions (for example by your organization or a new AWS account with a selected Region), add `-var region=<region>` to **every** `terraform plan` and `terraform apply` that takes `-var` (Step 1, Troubleshooting and Cleanup), and change the region in the `aws` check commands too (the one below and the ones in Cleanup). The VM is a `t3.micro`, which is Free Tier eligible in `eu-north-1`: 750 hours per month on accounts with the legacy Free Tier, or paid from your Free Tier credits on accounts created after July 2025. Check it for your account with `aws ec2 describe-instance-types --region eu-north-1 --filters Name=free-tier-eligible,Values=true --query "InstanceTypes[].InstanceType"`. The 30 GB disk is within the Free Tier limit, and the VM's public IPv4 address can cost about $0.005 per hour. The Terraform configuration sets the CPU credits of the instance to `standard`, so a long job is slowed down instead of billed. Delete all resources at the end of the exercise (see Cleanup).
 
 ### Learning Objectives
 - Understand time-series databases and why they're important for IoT
@@ -194,12 +194,18 @@ The script is the same as in the [Azure version](../readme.md#4-initialize-the-d
 #### 5. Generate Sample IoT Data
 
 ```bash
-python3 generate_data.py --days 30 --sensors 10 --interval 60
+nohup python3 -u generate_data.py --days 30 --sensors 10 --interval 60 > generate_data.log 2>&1 &
+tail -f generate_data.log
 ```
+
+The load runs in the background, so a dropped SSH connection does not stop it. `tail -f` shows the progress; press `Ctrl+C` to stop watching (the load keeps running), and after reconnecting run `tail -f generate_data.log` again. The last lines of the log show the summary when it is done. Do not start the script a second time: it would duplicate the rows.
 
 The parameters are described in the [Azure version](../readme.md#5-generate-sample-iot-data). This inserts about 432,000 readings.
 
-On a `t3.micro` this is slow: in the test run it took about 30 minutes. The CPU credits of the instance were used up during the build and the load, and with the `standard` credit mode the VM is then limited to a fraction of one CPU instead of being billed more. Let the script run and watch the progress lines. After the load the continuous aggregates are still empty. Run the manual refresh from Step 8 before Step 10, otherwise the hourly, daily and monthly queries return nothing until the first cron run.
+On a `t3.micro` this is slow: in the test run it took about 30 minutes. The CPU credits of the instance were used up during the build and the load, and with the `standard` credit mode the VM is then limited to a fraction of one CPU instead of being billed more. After the load the continuous aggregates are still empty. Refresh them once, before Step 6, otherwise the hourly, daily and monthly queries return nothing until the first cron run:
+```bash
+python3 refresh_aggregates.py
+```
 
 #### 6. Explore the Database with pgAdmin
 
@@ -228,7 +234,7 @@ crontab -e
 0 * * * * /usr/bin/python3 /home/ubuntu/course-iot-cloud-computing/18-timescaledb-terraform/refresh_aggregates.py >> /home/ubuntu/refresh_aggregates.log 2>&1
 ```
 
-The log is in your home directory, because a user's crontab cannot write to `/var/log`. To try the refresh without waiting for the next full hour:
+The log is in your home directory, because a user's crontab cannot write to `/var/log`. The cron job keeps the aggregates current. To run the refresh by hand, as in Step 5:
 ```bash
 python3 /home/ubuntu/course-iot-cloud-computing/18-timescaledb-terraform/refresh_aggregates.py
 ```
@@ -325,7 +331,7 @@ MY_IP=$(curl -s https://checkip.amazonaws.com)
 $MY_IP = (Invoke-RestMethod https://checkip.amazonaws.com).Trim()
 ```
 
-**Remember:** if you used another region, add the same `-var region=<region>` to the plan below and change the region in the `aws` checks. Otherwise the destroy plan targets the wrong region.
+**Remember:** if you used another region, add the same `-var region=<region>` to the plan below and change the region in the `aws` checks. Use the same region as in Step 1.
 
 ```bash
 terraform plan -destroy -var "allowed_cidr=$MY_IP/32" -out main.destroy.tfplan
@@ -356,7 +362,7 @@ Each command prints `[]`. Also delete the local `ssh-key.pem` if Terraform leave
 
 **The VM is slow, or a command is "Killed" (out of memory)**
 - Check `free -h`: the swap should be 2.0 GB. Look at `docker stats --no-stream`.
-- Use a bigger VM: `terraform apply -var "allowed_cidr=<your IP>/32" -var instance_type=t3.small` (2 GB RAM; free on accounts created after July 2025, paid from credits, about $0.02 per hour on legacy accounts). Terraform changes the type in place (it stops and starts the VM, and the disk stays), but the VM gets a **new public IP address**: use the new `vm_public_ip` from the output in the following steps. Add `-var instance_type=t3.small` to every later `terraform plan` and `apply` (for example for a changed IP), otherwise Terraform changes the VM back to `t3.micro`.
+- Use a bigger VM: `terraform apply -var "allowed_cidr=<your IP>/32" -var instance_type=t3.small` (2 GB RAM; free on accounts created after July 2025, paid from credits, about $0.02 per hour on legacy accounts). Terraform changes the type in place (it stops and starts the VM, and the disk stays), but the VM gets a **new public IP address**: use the new `vm_public_ip` from the output in the following steps. Add `-var instance_type=t3.small` to every later `terraform plan` and every `terraform apply` without a saved plan (for example for a changed IP), otherwise Terraform changes the VM back to `t3.micro`.
 
 **"cloud-init status" shows `running` or `docker: command not found`**
 - The first-boot script is still installing Docker. Run `cloud-init status --wait`, then reconnect. The log is in `/var/log/cloud-init-output.log`.
@@ -372,4 +378,4 @@ Each command prints `[]`. Also delete the local `ssh-key.pem` if Terraform leave
 - Enable compression for old data
 
 **The instance type is not Free Tier for your account**
-- Terraform does not check it. Run the `describe-instance-types` command from the note at the top and set `-var instance_type=<type>` to a small type from the list.
+- Terraform does not check it. Run the `describe-instance-types` command from the note at the top and set `-var instance_type=<type>` to a small x86 type from the list (`t3.*`, not `t4g.*`: the VM image is amd64).
