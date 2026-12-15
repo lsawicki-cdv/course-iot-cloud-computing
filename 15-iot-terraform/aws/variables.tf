@@ -1,7 +1,7 @@
 variable "region" {
   type        = string
   description = "AWS region."
-  default     = "eu-west-2"
+  default     = "eu-north-1"
 }
 
 variable "name_prefix" {

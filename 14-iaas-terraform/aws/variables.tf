@@ -1,13 +1,13 @@
 variable "region" {
   type        = string
-  default     = "eu-west-2"
+  default     = "eu-north-1"
   description = "AWS region of all resources."
 }
 
 variable "instance_type" {
   type        = string
   default     = "t3.micro"
-  description = "Size of the VM (t3.micro is Free Tier eligible; use t2.micro if t3.micro isn't in your region)."
+  description = "Size of the VM (t3.micro is Free Tier eligible)."
 }
 
 variable "username" {

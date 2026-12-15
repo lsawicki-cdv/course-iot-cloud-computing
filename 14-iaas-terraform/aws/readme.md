@@ -18,9 +18,9 @@ This is the AWS version of the [Azure Terraform exercise](../readme.md). You'll 
 | `custom_data` (base64) | `user_data` (plain text) |
 | Boot diagnostics | EC2 serial console / **Get system log** |
 | Azure Cloud Shell (Terraform pre-installed) | AWS CloudShell (install Terraform yourself) |
-| UK South (`uksouth`) | Europe (London) (`eu-west-2`) |
+| UK South (`uksouth`) | Europe (Stockholm) (`eu-north-1`) |
 
-**Important**: This guide uses **Europe (London)** (`eu-west-2`) as the default region. If your account is limited to one region (for example a new AWS account with a selected Region), use that region instead (`-var region=<region>`, see Step 7). Everything in this exercise is Free Tier eligible: a `t3.micro` instance (750 hours per month), its disk and its public IPv4 address; VPCs, subnets, internet gateways, route tables and security groups are free. Destroy everything at the end of the exercise.
+**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region. If your account is limited to one region (for example a new AWS account with a selected Region), use that region instead (`-var region=<region>`, see Step 7). Everything in this exercise is Free Tier eligible: a `t3.micro` instance (750 hours per month), its disk and its public IPv4 address; VPCs, subnets, internet gateways, route tables and security groups are free. Destroy everything at the end of the exercise.
 
 **Read first:** [Terraform Basics](../terraform-basics.md) - what Terraform is, how this exercise is organized, the workflow and the state. That page is shared with the Azure version; this readme contains only the AWS steps.
 
@@ -160,7 +160,7 @@ provider "aws" {
 
 ### Step 4: variables.tf
 
-Three input variables with default values: `region` (`eu-west-2`), `instance_type` (`t3.micro`) and `username` (`ubuntu` - only used in the `ssh_command` output, because the Ubuntu images on AWS always have the user `ubuntu`).
+Three input variables with default values: `region` (`eu-north-1`), `instance_type` (`t3.micro`) and `username` (`ubuntu` - only used in the `ssh_command` output, because the Ubuntu images on AWS always have the user `ubuntu`).
 
 ### Step 5: main.tf
 
@@ -214,7 +214,7 @@ Terraform has been successfully initialized!
 terraform plan -out main.tfplan
 ```
 
-If you use another region than `eu-west-2`, add it to every `plan`: `terraform plan -var region=eu-north-1 -out main.tfplan` (or change the default in `variables.tf`).
+If you use another region than `eu-north-1`, add it to every `plan`: `terraform plan -var region=eu-west-2 -out main.tfplan` (or change the default in `variables.tf`).
 
 **Expected output:**
 ```
@@ -269,7 +269,7 @@ ssh_command = "ssh -i ./ssh-key.pem ubuntu@13.63.161.12"
 **Or verify via AWS CLI** (`--region` must match your region):
 
 ```bash
-aws ec2 describe-instances --region eu-west-2 --filters "Name=tag:Project,Values=terraform-vm" --query "Reservations[].Instances[].[InstanceId,State.Name,PublicIpAddress]" --output table
+aws ec2 describe-instances --region eu-north-1 --filters "Name=tag:Project,Values=terraform-vm" --query "Reservations[].Instances[].[InstanceId,State.Name,PublicIpAddress]" --output table
 ```
 
 **Connect to the VM with SSH** (wait a minute after apply, until the VM has booted):
@@ -414,7 +414,7 @@ terraform apply main.destroy.tfplan
 **Verify cleanup** - nothing should be listed:
 
 ```bash
-aws ec2 describe-vpcs --region eu-west-2 --filters "Name=tag:Project,Values=terraform-vm" --query "Vpcs[].VpcId" --output text
+aws ec2 describe-vpcs --region eu-north-1 --filters "Name=tag:Project,Values=terraform-vm" --query "Vpcs[].VpcId" --output text
 ```
 
 ---
@@ -437,7 +437,8 @@ The common Terraform problems (init, references, state, web server, SSH) are in 
 
 ### Apply fails with "Unsupported" or "not eligible for Free Tier" for t3.micro
 
-- **Use t2.micro**: `terraform plan -var instance_type=t2.micro -out main.tfplan` (some regions offer t2.micro in the Free Tier)
+- **Look up the Free Tier types of your region**: `aws ec2 describe-instance-types --region <region> --filters Name=free-tier-eligible,Values=true --query "InstanceTypes[].InstanceType"`
+- **Pick a small x86 type from the list** (not `t4g.*`: the image is amd64) with `-var instance_type=<type>`: `terraform plan -var instance_type=<type> -out main.tfplan`
 
 ### Apply fails with "UnauthorizedOperation" or "not authorized" in another region
 

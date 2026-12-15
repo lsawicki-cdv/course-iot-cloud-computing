@@ -16,9 +16,9 @@ This is the AWS version of the [Azure Terraform IoT exercise](../readme.md). You
 | Azure IoT Device SDK (`azure-iot-device`) | Paho MQTT client (`paho-mqtt`) with MQTT 5 |
 | `random_string` suffix | S3 `bucket_prefix` (AWS adds the suffix) |
 | Azure Cloud Shell (Terraform pre-installed) | AWS CloudShell (install Terraform yourself) |
-| UK South (`uksouth`) | Europe (London) (`eu-west-2`) |
+| UK South (`uksouth`) | Europe (Stockholm) (`eu-north-1`) |
 
-**Important**: This guide uses **Europe (London)** (`eu-west-2`) as the default region. If your account is limited to one region (for example by your organization or a new AWS account with a selected Region), use that region instead (`-var region=<region>`, see Step 10 and Troubleshooting). AWS IoT Core and Amazon S3 are Free Tier eligible: on accounts created before July 2025 the Free Tier covers 500,000 IoT messages and 2,000 S3 PUT requests per month for 12 months, on newer accounts the costs are paid from your Free Tier credits. The simulator sends one message every 10 seconds, so one hour of running costs a fraction of a cent. Destroy everything at the end of the exercise.
+**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region. If your account is limited to one region (for example by your organization or a new AWS account with a selected Region), use that region instead (`-var region=<region>`, see Step 10 and Troubleshooting). AWS IoT Core and Amazon S3 are Free Tier eligible: on accounts created before July 2025 the Free Tier covers 500,000 IoT messages and 2,000 S3 PUT requests per month for 12 months, on newer accounts the costs are paid from your Free Tier credits. The simulator sends one message every 10 seconds, so one hour of running costs a fraction of a cent. Destroy everything at the end of the exercise.
 
 ## Architecture Overview
 
@@ -153,7 +153,7 @@ provider "aws" {
 }
 ```
 
-- `aws` signs in with the credentials of CloudShell (or of the AWS CLI on your computer); the region comes from the variable `region` (`eu-west-2`)
+- `aws` signs in with the credentials of CloudShell (or of the AWS CLI on your computer); the region comes from the variable `region` (`eu-north-1`)
 - `local` writes the certificate and the private key of the device to files, inside the `aws-iot-device` module
 
 ### Step 4: main.tf (root) - module calls
@@ -179,7 +179,7 @@ data "aws_iot_endpoint" "endpoint" {
 }
 ```
 
-A **module** is a directory of `.tf` files with its own inputs (`variable`) and outputs (`output`). The root passes values in and reads results out. The root variables (`variables.tf`) are `region` (`eu-west-2`), `name_prefix` (`iot`), `device_id` (`terraform-device-01`) and `storage_level` (`null`). The `data` block only reads the IoT Core endpoint of your account and region - it creates nothing.
+A **module** is a directory of `.tf` files with its own inputs (`variable`) and outputs (`output`). The root passes values in and reads results out. The root variables (`variables.tf`) are `region` (`eu-north-1`), `name_prefix` (`iot`), `device_id` (`terraform-device-01`) and `storage_level` (`null`). The `data` block only reads the IoT Core endpoint of your account and region - it creates nothing.
 
 ### Step 5: The storage route module
 
@@ -242,7 +242,7 @@ This downloads the providers and initializes the modules.
 terraform plan -out main.tfplan
 ```
 
-You should see `Plan: 14 to add, 0 to change, 0 to destroy.`: the bucket with its 3 settings, the role with its policy, the rule, and the thing, certificate, policy, 2 attachments and 2 files of the device. If you use another region than `eu-west-2`, add `-var region=<region>` to **every** `plan` (also to `plan -destroy` in the cleanup).
+You should see `Plan: 14 to add, 0 to change, 0 to destroy.`: the bucket with its 3 settings, the role with its policy, the rule, and the thing, certificate, policy, 2 attachments and 2 files of the device. If you use another region than `eu-north-1`, add `-var region=<region>` to **every** `plan` (also to `plan -destroy` in the cleanup).
 
 ### Step 11: Apply
 
@@ -257,7 +257,7 @@ Outputs:
 
 bucket_name = "iot-telemetry-20261118123456789000000001"
 device_id = "terraform-device-01"
-iot_endpoint = "a1b2c3d4e5f6g7-ats.iot.eu-west-2.amazonaws.com"
+iot_endpoint = "a1b2c3d4e5f6g7-ats.iot.eu-north-1.amazonaws.com"
 rule_name = "iot_storage_route"
 ```
 
@@ -307,12 +307,12 @@ python simple_aws_device_simulator.py
 
 ## Part 5: Verify Data Flow to S3
 
-Unlike IoT Hub, which writes one blob per batch, the rule writes **each message as a separate object right away**. From the `15-iot-terraform/aws` directory (use your region instead of `eu-west-2` if you changed it):
+Unlike IoT Hub, which writes one blob per batch, the rule writes **each message as a separate object right away**. From the `15-iot-terraform/aws` directory (use your region instead of `eu-north-1` if you changed it):
 
 **Option A: Bash (recommended)**
 
 ```bash
-REGION=eu-west-2
+REGION=eu-north-1
 BUCKET_NAME=$(terraform output -raw bucket_name)
 
 aws s3 ls s3://$BUCKET_NAME --recursive --region $REGION
@@ -331,7 +331,7 @@ cat downloaded-telemetry.json
 **Option B: PowerShell**
 
 ```powershell
-$REGION="eu-west-2"
+$REGION="eu-north-1"
 $BUCKET_NAME=$(terraform output -raw bucket_name)
 
 aws s3 ls s3://$BUCKET_NAME --recursive --region $REGION
@@ -451,7 +451,7 @@ The common Terraform problems are in [Common Troubleshooting](../../14-iaas-terr
 
 ### Plan or apply fails with "AccessDenied" or "not authorized" (for example on `iot:DescribeEndpoint`)
 
-- **Your account may be limited to some regions** (for example by a policy of your organization): Use an allowed region with `-var region=<region>` in **every** `plan`, `apply` and `plan -destroy`, for example `terraform plan -var region=eu-north-1 -out main.tfplan`. Use the same region in the `--region` of the `aws s3` commands
+- **Your account may be limited to some regions** (for example by a policy of your organization): Use an allowed region with `-var region=<region>` in **every** `plan`, `apply` and `plan -destroy`, for example `terraform plan -var region=eu-west-2 -out main.tfplan`. Use the same region in the `--region` of the `aws s3` commands
 
 ### `terraform: command not found` or "Inconsistent dependency lock file" after reopening CloudShell
 
