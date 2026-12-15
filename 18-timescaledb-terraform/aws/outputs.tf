@@ -39,7 +39,7 @@ output "connection_instructions" {
     exit
     ssh -i ssh-key.pem ubuntu@${aws_instance.timescaledb_vm.public_ip}
 
-  Then run:
+  Then run (the data load takes about 30 minutes; Step 5 of the readme runs it in the background):
     git clone --depth 1 https://github.com/lsawicki-cdv/course-iot-cloud-computing.git
     cd course-iot-cloud-computing/18-timescaledb-terraform
     docker compose up -d

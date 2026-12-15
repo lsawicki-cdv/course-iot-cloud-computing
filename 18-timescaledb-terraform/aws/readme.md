@@ -198,7 +198,7 @@ nohup python3 -u generate_data.py --days 30 --sensors 10 --interval 60 > generat
 tail -f generate_data.log
 ```
 
-The load runs in the background, so a dropped SSH connection does not stop it. `tail -f` shows the progress; press `Ctrl+C` to stop watching (the load keeps running), and after reconnecting run `tail -f generate_data.log` again. The last lines of the log show the summary when it is done. Do not start the script a second time: it would duplicate the rows.
+The load runs in the background, so a dropped SSH connection does not stop it. `tail -f` shows the progress; press `Ctrl+C` to stop watching (the load keeps running), and after reconnecting run `cd ~/course-iot-cloud-computing/18-timescaledb-terraform` and `tail -f generate_data.log` again. The load is done when the log shows `Successfully generated ... readings`; wait for this line before you continue. If the log shows an error instead, or `pgrep -f generate_data.py` prints nothing and that line is missing, the load has failed. Do not start the script again while it runs or after it succeeded: it would duplicate the rows.
 
 The parameters are described in the [Azure version](../readme.md#5-generate-sample-iot-data). This inserts about 432,000 readings.
 
