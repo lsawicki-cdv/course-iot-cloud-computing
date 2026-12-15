@@ -16,9 +16,9 @@ This is the AWS version of the [Bicep IoT Hub exercise](../readme.md). You'll de
 | Device identity + connection string (SAS token) | Thing + X.509 certificate + IoT policy |
 | Azure IoT Device SDK (`azure-iot-device`) | Paho MQTT client (`paho-mqtt`) with MQTT 5 |
 | Routing metrics (Azure Monitor) | CloudWatch metrics of the rule (`TopicMatch`, `Success`, `Failure`) |
-| UK South (`uksouth`) | Europe (London) (`eu-west-2`) |
+| UK South (`uksouth`) | Europe (Stockholm) (`eu-north-1`) |
 
-**Important**: This guide uses **Europe (London)** (`eu-west-2`) as the default region. If your account is limited to one region (for example a new AWS account with a selected Region), use that region instead. AWS IoT Core, Amazon S3 and CloudFormation are Free Tier eligible: on accounts created before July 2025 the Free Tier covers 500,000 IoT messages and 2,000 S3 PUT requests per month for 12 months, on newer accounts the costs are paid from your Free Tier credits. The simulator sends one message every 10 seconds, so one hour of running costs a fraction of a cent. Stop the simulator and delete everything at the end of the exercise.
+**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region. If your account is limited to one region (for example a new AWS account with a selected Region), use that region instead. AWS IoT Core, Amazon S3 and CloudFormation are Free Tier eligible: on accounts created before July 2025 the Free Tier covers 500,000 IoT messages and 2,000 S3 PUT requests per month for 12 months, on newer accounts the costs are paid from your Free Tier credits. The simulator sends one message every 10 seconds, so one hour of running costs a fraction of a cent. Stop the simulator and delete everything at the end of the exercise.
 
 ## Architecture Overview
 
@@ -141,7 +141,7 @@ STACK_NAME="cloud-computing-iot-core"
 Set the AWS region (change if needed):
 
 ```bash
-REGION="eu-west-2"
+REGION="eu-north-1"
 ```
 
 Set the project name (1-11 lowercase letters and digits, used as prefix):
@@ -198,7 +198,7 @@ $STACK_NAME="cloud-computing-iot-core"
 Set the AWS region (change if needed):
 
 ```powershell
-$REGION="eu-west-2"
+$REGION="eu-north-1"
 ```
 
 Set the project name (1-11 lowercase letters and digits, used as prefix):
@@ -485,7 +485,7 @@ This installs the Paho MQTT client `paho-mqtt` version 1.6.1 (the same as in Exe
 Open `simple_aws_device_simulator.py` and update line 15:
 
 ```python
-iot_endpoint = "abcdefgh123456-ats.iot.eu-west-2.amazonaws.com"  # Your IoT Core endpoint
+iot_endpoint = "abcdefgh123456-ats.iot.eu-north-1.amazonaws.com"  # Your IoT Core endpoint
 ```
 
 Paste your endpoint from Step 5. The device ID on line 14 (`my-cfn-device-01`) must be the same as the thing name.

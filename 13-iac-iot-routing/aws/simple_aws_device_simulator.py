@@ -12,7 +12,7 @@ path_to_root_cert = "AmazonRootCA1.pem"
 path_to_device_cert = "device.pem.crt"
 path_to_private_key = "private.pem.key"
 device_id = "my-cfn-device-01"
-iot_endpoint = "iot_endpoint"  # e.g. a1b2c3d4e5f6g7-ats.iot.eu-west-2.amazonaws.com
+iot_endpoint = "iot_endpoint"  # e.g. a1b2c3d4e5f6g7-ats.iot.eu-north-1.amazonaws.com
 iot_port = 8883
 
 

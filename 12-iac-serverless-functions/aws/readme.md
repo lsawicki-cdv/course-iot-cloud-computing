@@ -19,9 +19,9 @@ This is the AWS version of the [Bicep exercise](../readme.md). You'll learn Infr
 | Managed identity | IAM execution role (`AWS::IAM::Role`) |
 | Application Insights + Log Analytics workspace | CloudWatch Logs log group (`AWS::Logs::LogGroup`) |
 | `func azure functionapp publish` | `zip` + `aws lambda update-function-code` |
-| UK South (`uksouth`) | Europe (London) (`eu-west-2`) |
+| UK South (`uksouth`) | Europe (Stockholm) (`eu-north-1`) |
 
-**Important**: This guide uses **Europe (London)** (`eu-west-2`) as the default region. If your account is limited to one region (for example a new AWS account with a selected Region), use that region instead. Everything in this exercise is Free Tier eligible: CloudFormation costs nothing for AWS resources, AWS Lambda includes 1 million requests per month, and CloudWatch Logs includes 5 GB of logs per month. Delete the stack at the end of the exercise anyway.
+**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region. If your account is limited to one region (for example a new AWS account with a selected Region), use that region instead. Everything in this exercise is Free Tier eligible: CloudFormation costs nothing for AWS resources, AWS Lambda includes 1 million requests per month, and CloudWatch Logs includes 5 GB of logs per month. Delete the stack at the end of the exercise anyway.
 
 ## What is AWS CloudFormation?
 
@@ -144,7 +144,7 @@ STACK_NAME="cloud-computing-faas"
 Set the AWS region (change if needed):
 
 ```bash
-REGION="eu-west-2"
+REGION="eu-north-1"
 ```
 
 **Download the template and the function code:**
@@ -170,7 +170,7 @@ $STACK_NAME="cloud-computing-faas"
 Set the AWS region (change if needed):
 
 ```powershell
-$REGION="eu-west-2"
+$REGION="eu-north-1"
 ```
 
 **Download the template and the function code:**
@@ -474,7 +474,7 @@ Resources:
   FunctionStack:
     Type: AWS::CloudFormation::Stack
     Properties:
-      TemplateURL: https://my-bucket.s3.eu-west-2.amazonaws.com/function.yaml
+      TemplateURL: https://my-bucket.s3.eu-north-1.amazonaws.com/function.yaml
       Parameters:
         Runtime: nodejs24.x
 ```

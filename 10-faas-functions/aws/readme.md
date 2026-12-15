@@ -18,9 +18,9 @@ This is the AWS version of the [Azure Functions exercise](../readme.md). You'll 
 | Azure OpenAI in Foundry (`gpt-5.4-mini`) | Amazon Bedrock (`Amazon Nova 2 Lite`) |
 | Chat Completions API with `tools` | Bedrock Converse API with `toolConfig` |
 | Resource group | No direct equivalent - resources are deleted one by one |
-| UK South (`uksouth`) | Europe (London) (`eu-west-2`) |
+| UK South (`uksouth`) | Europe (Stockholm) (`eu-north-1`) |
 
-**Important**: This guide uses **Europe (London)** (`eu-west-2`) as the default region. AWS Lambda is Free Tier eligible (1 million requests per month). **Amazon Bedrock is not in the Free Tier**: on accounts created after July 2025 it is paid from your Free Tier credits, on older accounts you pay per token - a question to the agent costs a fraction of a cent. Delete all resources at the end of the exercise.
+**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region. AWS Lambda is Free Tier eligible (1 million requests per month). **Amazon Bedrock is not in the Free Tier**: on accounts created after July 2025 it is paid from your Free Tier credits, on older accounts you pay per token - a question to the agent costs a fraction of a cent. Delete all resources at the end of the exercise.
 
 ## What is AWS Lambda?
 
@@ -143,7 +143,7 @@ In CloudShell:
 
 Set environment variables:
 ```bash
-REGION="eu-west-2"  # Change to another region if needed
+REGION="eu-north-1"  # Change to another region if needed
 ```
 ```bash
 FUNCTION_NAME="my-hello-function"
@@ -195,7 +195,7 @@ aws lambda wait function-active-v2 --region $REGION --function-name $FUNCTION_NA
 
 Set environment variables (PowerShell syntax):
 ```powershell
-$REGION="eu-west-2"  # Change to another region if needed
+$REGION="eu-north-1"  # Change to another region if needed
 ```
 ```powershell
 $FUNCTION_NAME="my-hello-function"

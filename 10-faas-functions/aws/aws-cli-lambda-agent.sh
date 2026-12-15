@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Variables
-REGION="eu-west-2"
+REGION="eu-north-1"
 FUNCTION_NAME="my-hello-function"
 AGENT_FUNCTION_NAME="iot-agent"
 MODEL_ID="eu.amazon.nova-2-lite-v1:0"

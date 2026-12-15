@@ -11,9 +11,9 @@ This is the AWS version of the [Azure IoT Hub exercise](../readme.md). You will 
 | `azure-iot-device` SDK | `paho-mqtt` with a TLS client certificate and `AmazonRootCA1.pem` |
 | Hub "Overview" metrics | MQTT test client in the AWS Console, subscribed to `devices/+/messages/events/` |
 | Clean-up of the device in the portal | CLI clean-up: detach, deactivate, delete certificate, thing and policy |
-| UK South (`uksouth`) | Europe (London) (`eu-west-2`) |
+| UK South (`uksouth`) | Europe (Stockholm) (`eu-north-1`) |
 
-**Important**: This guide uses **Europe (London)** (`eu-west-2`) as the default region. If your account is limited to other regions (for example by your organization or a new AWS account with a selected Region), set `REGION` to the region you can use, in Step 4 and in the Cleanup. AWS IoT Core is Free Tier eligible (on accounts created before July 2025: 500,000 messages per month for 12 months; on newer accounts the costs are paid from your Free Tier credits). The simulator sends 10 messages, which costs nothing measurable. Nothing else in this exercise is billed, but delete the resources at the end (see Cleanup).
+**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region. If your account is limited to other regions (for example by your organization or a new AWS account with a selected Region), set `REGION` to the region you can use, in Step 4 and in the Cleanup. AWS IoT Core is Free Tier eligible (on accounts created before July 2025: 500,000 messages per month for 12 months; on newer accounts the costs are paid from your Free Tier credits). The simulator sends 10 messages, which costs nothing measurable. Nothing else in this exercise is billed, but delete the resources at the end (see Cleanup).
 
 ### Learning Objectives
 - Understand TLS (Transport Layer Security) and how it secures IoT communications
@@ -26,7 +26,7 @@ This is the AWS version of the [Azure IoT Hub exercise](../readme.md). You will 
 ### Tested environments
 - Ubuntu 26.04
 - Python 3.10+ (`cryptography` 41.0.7, `paho-mqtt` 1.6.1)
-- AWS IoT Core (live test in eu-north-1; the readme default is eu-west-2)
+- AWS IoT Core (live test in eu-north-1)
 
 ### Background
 
@@ -132,7 +132,7 @@ Open **AWS CloudShell** (the terminal icon in the AWS Console's top bar) in the 
 
 Set the AWS region (change if needed):
 ```bash
-REGION="eu-west-2"
+REGION="eu-north-1"
 ```
 
 Set your device name (the thing name, also used as the MQTT client ID):
@@ -177,7 +177,7 @@ Start PowerShell in AWS CloudShell by typing `pwsh`.
 
 Set the AWS region (change if needed):
 ```powershell
-$REGION="eu-west-2"
+$REGION="eu-north-1"
 ```
 
 Set your device name (the thing name, also used as the MQTT client ID):
@@ -305,7 +305,7 @@ Go back to the terminal on your computer, in the `16-iot-certificates/aws` folde
 
 Edit `device_simulator_x509.py` and update these variables:
 ```python
-IOT_ENDPOINT = "your-endpoint-ats.iot.eu-west-2.amazonaws.com"  # The endpoint from Step 5
+IOT_ENDPOINT = "your-endpoint-ats.iot.eu-north-1.amazonaws.com"  # The endpoint from Step 5
 THING_NAME = "device-x509-test"  # The thing name you created
 ```
 
@@ -408,7 +408,7 @@ If your CloudShell session timed out, set the variables again:
 
 **Option A: Using Bash (recommended)**
 ```bash
-REGION="eu-west-2"
+REGION="eu-north-1"
 THING_NAME="device-x509-test"
 CERTIFICATE_ARN=$(aws iot list-thing-principals --region $REGION --thing-name $THING_NAME --query "principals[0]" --output text)
 CERTIFICATE_ID=${CERTIFICATE_ARN##*/}
@@ -426,7 +426,7 @@ aws iot delete-policy --region $REGION --policy-name ${THING_NAME}-policy
 
 **Option B: Using PowerShell**
 ```powershell
-$REGION="eu-west-2"
+$REGION="eu-north-1"
 $THING_NAME="device-x509-test"
 $CERTIFICATE_ARN=$(aws iot list-thing-principals --region $REGION --thing-name $THING_NAME --query "principals[0]" --output text)
 $CERTIFICATE_ID=$CERTIFICATE_ARN.Split('/')[-1]

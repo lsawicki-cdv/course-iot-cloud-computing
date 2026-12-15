@@ -27,8 +27,8 @@ from paho.mqtt import client as mqtt
 # CONFIGURATION - Update these values for your AWS IoT Core
 # =============================================================================
 
-# e.g., "a1b2c3d4e5f6g7-ats.iot.eu-west-2.amazonaws.com"
-IOT_ENDPOINT = "your-endpoint-ats.iot.eu-west-2.amazonaws.com"
+# e.g., "a1b2c3d4e5f6g7-ats.iot.eu-north-1.amazonaws.com"
+IOT_ENDPOINT = "your-endpoint-ats.iot.eu-north-1.amazonaws.com"
 THING_NAME = "device-x509-test"  # Must match the thing name and the client ID in the policy
 
 CERTIFICATE_FILE = "device-cert.pem"  # Public certificate
@@ -52,7 +52,7 @@ def check_configuration():
     """
     errors = []
 
-    if IOT_ENDPOINT == "your-endpoint-ats.iot.eu-west-2.amazonaws.com":
+    if IOT_ENDPOINT == "your-endpoint-ats.iot.eu-north-1.amazonaws.com":
         errors.append(
             "⚠ Please update IOT_ENDPOINT with your actual IoT Core endpoint")
 

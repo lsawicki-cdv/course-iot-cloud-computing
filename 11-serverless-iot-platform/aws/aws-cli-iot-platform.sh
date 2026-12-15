@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Variables
-REGION="eu-west-2"
+REGION="eu-north-1"
 THING_NAME="my-iot-device-01"
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 

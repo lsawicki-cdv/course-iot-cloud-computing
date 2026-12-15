@@ -16,7 +16,7 @@ This is the AWS version of the [Azure serverless IoT platform exercise](../readm
 | Azure Static Web Apps (optional frontend) | S3 static website (optional frontend, as in [exercise 8](../../8-storage-static-website/aws/readme.md)) |
 | Resource group | No direct equivalent - resources are deleted one by one |
 
-**Important**: This guide uses **Europe (London)** (`eu-west-2`) as the default region. AWS IoT Core, DynamoDB (25 GB, 25 read and 25 write capacity units - the three tables use 15 of each), Lambda (1 million requests per month) and S3 are Free Tier eligible. API Gateway HTTP APIs are free for 1 million calls per month for 12 months on accounts with the legacy Free Tier; on newer accounts they are paid from your Free Tier credits (about $1 per million calls). Delete all resources at the end of the exercise.
+**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region. AWS IoT Core, DynamoDB (25 GB, 25 read and 25 write capacity units - the three tables use 15 of each), Lambda (1 million requests per month) and S3 are Free Tier eligible. API Gateway HTTP APIs are free for 1 million calls per month for 12 months on accounts with the legacy Free Tier; on newer accounts they are paid from your Free Tier credits (about $1 per million calls). Delete all resources at the end of the exercise.
 
 ## Architecture Overview
 
@@ -69,7 +69,7 @@ Open **AWS CloudShell** (the terminal icon in the AWS Console's top bar). The st
 
 Set the AWS region (change if needed):
 ```bash
-REGION="eu-west-2"
+REGION="eu-north-1"
 ```
 
 Set your device name (the thing name, also used as the MQTT client ID):
@@ -140,7 +140,7 @@ Start PowerShell in AWS CloudShell by typing `pwsh`.
 
 Set the AWS region (change if needed):
 ```powershell
-$REGION="eu-west-2"
+$REGION="eu-north-1"
 ```
 
 Set your device name (the thing name, also used as the MQTT client ID):
@@ -254,7 +254,7 @@ client.tls_insecure_set(False)
 
 Update the connection settings to use your IoT Core endpoint and the secure port:
 ```python
-mqtt_hub_hostname = "abcdefgh123456-ats.iot.eu-west-2.amazonaws.com"  # Your IoT Core endpoint
+mqtt_hub_hostname = "abcdefgh123456-ats.iot.eu-north-1.amazonaws.com"  # Your IoT Core endpoint
 mqtt_hub_port = 8883  # Secure MQTT port (MQTTS)
 ```
 
@@ -888,7 +888,7 @@ Send the same request again: you get `409 Conflict`, because a house with this `
 
 The Vue.js frontend in `example-frontend` shows the temperature of your device as a line chart. It works with the AWS API without code changes: it calls `<base URL>/api/device?device_id=...&code=<key>`, like the Azure version. You build it in CloudShell, which has Node.js and npm, and host it as an S3 static website, as in exercise 8.
 
-The steps use **Bash** in **AWS CloudShell**. If you worked in PowerShell, type `exit` to go back to Bash, and set the variables again: `REGION="eu-west-2"`, `API_ID="<your-api-id>"` (the part before `.execute-api` in your API URL) and `API_KEY="<your-api-key>"`.
+The steps use **Bash** in **AWS CloudShell**. If you worked in PowerShell, type `exit` to go back to Bash, and set the variables again: `REGION="eu-north-1"`, `API_ID="<your-api-id>"` (the part before `.execute-api` in your API URL) and `API_KEY="<your-api-key>"`.
 
 1. Download the repository and go to the frontend:
    ```bash
