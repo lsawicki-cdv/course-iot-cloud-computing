@@ -1068,7 +1068,7 @@ case "$1" in
     echo "Handler NotImplemented in the emulator" ;;
 esac
 '''
-FAKE_TERRAFORM = '''echo "$PWD $1 $AWS_ENDPOINT_URL" >> "$OUT/terraform-calls"
+FAKE_TERRAFORM = '''echo "$PWD $1 $AWS_ENDPOINT_URL $*" >> "$OUT/terraform-calls"
 case "$1" in
   graph) [ -n "$GRAPH_FAIL" ] && { echo graph-broken >&2; exit 1; }; echo "digraph {}" ;;
   apply) [ -n "$APPLY_SLEEP" ] && sleep "$APPLY_SLEEP"; [ "$APPLY_MODE" = quiet ] && exit 1
@@ -1243,7 +1243,21 @@ def test_terraform_runs_in_copy_with_emulator_endpoint(aws_env, monkeypatch):
     assert [line[1] for line in lines] == ['init', 'graph', 'apply']
     assert all(line[0].endswith('14-vm/aws') and not line[0].startswith(str(repo)) for line in lines)
     assert lines[0][2] == 'https://127.0.0.1:9297'
+    assert '-var' not in lines[2]
     assert ('aws_x.y', 'drift') in [(row['target'], row['status']) for row in common.read_rows()]
+
+
+def test_terraform_variables_are_passed_to_apply(aws_env, monkeypatch):
+    repo, out = aws_env
+    commit_repo(repo, {'18-ts/aws/main.tf': 'x'})
+    entry = {'exercise': '18', 'kind': 'terraform', 'directory': '18-ts', 'working_directory': 'aws',
+             'variables': {'allowed_cidr': '203.0.113.10/32'}}
+    run_aws(monkeypatch, repo, [entry])
+    lines = [line.split() for line in (out / 'terraform-calls').read_text().splitlines()]
+    by_command = {line[1]: line for line in lines}
+    apply = by_command['apply']
+    assert apply[apply.index('-var') + 1] == 'allowed_cidr=203.0.113.10/32'
+    assert '-var' not in by_command['init'] and '-var' not in by_command['graph']
 
 
 def test_terraform_apply_timeout_is_killed_and_classified(aws_env, monkeypatch):

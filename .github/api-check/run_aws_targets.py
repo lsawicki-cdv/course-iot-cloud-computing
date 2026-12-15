@@ -216,8 +216,10 @@ def run_terraform(entry, root, env, gaps, key):
         graph_log = common.log_path(f'aws-terraform-graph-{exercise}.log')
         graph_code = run_group(['terraform', 'graph'], graph_log, directory, STEP_TIMEOUT, env)
         graph = graph_log.read_text(errors='replace') if graph_code == 0 else ''
-        code = run_group(['terraform', 'apply', '-auto-approve', '-json', '-input=false'], log, directory,
-                         TERRAFORM_TIMEOUT, env)
+        apply = ['terraform', 'apply', '-auto-approve', '-json', '-input=false']
+        for name, value in entry.get('variables', {}).items():
+            apply += ['-var', f'{name}={value}']
+        code = run_group(apply, log, directory, TERRAFORM_TIMEOUT, env)
         lines = log.read_text(errors='replace').splitlines()
     write_rows(classify.classify_terraform(exercise, lines, graph, gaps, timed_out=code is None,
                                            exit_code=code or 0))

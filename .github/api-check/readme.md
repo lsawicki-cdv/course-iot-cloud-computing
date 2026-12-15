@@ -175,7 +175,8 @@ so the repository is never changed; exercise 7's `<your-…>` placeholders are f
   tasks, no Lambda log group, no `InvokedViaFunctionUrl`, no S3 Control tags). Each entry has the `exercise`, `cloud:
   aws` for the AWS job, a `pattern` on the error and/or a `target` on the call or Terraform address, a `reason`, and
   optionally a `link` to an emulator issue. Real drift is fixed in the exercise, never hidden here.
-- `azure`, `aws`: the targets each job runs.
+- `azure`, `aws`: the targets each job runs. A terraform target may carry `variables`, passed as `-var name=value` to
+  `terraform apply`.
 
 ## Run it locally
 
