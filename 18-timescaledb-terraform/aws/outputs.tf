@@ -34,13 +34,18 @@ output "connection_instructions" {
   SSH Connection:
     ssh -i ssh-key.pem ubuntu@${aws_instance.timescaledb_vm.public_ip}
 
-  After connecting, run:
-    cd ~/
-    git clone <repository-url> course-iot-cloud-computing
-    cd /home/ubuntu/course-iot-cloud-computing/18-timescaledb-terraform
+  After connecting, wait for the first-boot script, then reconnect:
+    cloud-init status --wait
+    exit
+    ssh -i ssh-key.pem ubuntu@${aws_instance.timescaledb_vm.public_ip}
+
+  Then run:
+    git clone --depth 1 https://github.com/lsawicki-cdv/course-iot-cloud-computing.git
+    cd course-iot-cloud-computing/18-timescaledb-terraform
     docker compose up -d
     python3 init_database.py
-    python3 generate_data.py --days 30 --sensors 10
+    python3 generate_data.py --days 30 --sensors 10 --interval 60
+    python3 refresh_aggregates.py
 
   API Endpoints:
     http://${aws_instance.timescaledb_vm.public_ip}:5000/api/sensors

@@ -134,6 +134,11 @@ resource "aws_instance" "timescaledb_vm" {
     cpu_credits = "standard"
   }
 
+  # A newer Ubuntu image would replace the VM and its data on a later apply
+  lifecycle {
+    ignore_changes = [ami]
+  }
+
   # 30 GB is the Free Tier limit for EBS
   root_block_device {
     volume_size = 30

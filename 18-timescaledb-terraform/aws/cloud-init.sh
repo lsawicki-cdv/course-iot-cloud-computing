@@ -63,8 +63,4 @@ echo "==============================================="
 echo "Docker installation completed successfully!"
 echo "==============================================="
 
-# Create a working directory
-mkdir -p /home/ubuntu/timescaledb-project
-chown ubuntu:ubuntu /home/ubuntu/timescaledb-project
-
 echo "Setup complete. You can now deploy TimescaleDB with Docker Compose."
