@@ -24,7 +24,7 @@ This is the AWS version of [Get the Azure subscription for students](../readme.m
 Things to know about the Learner Lab:
 - A lab session lasts a few hours. When it ends, running EC2 instances are stopped (not deleted) and start again with the next session
 - You have a limited credit budget for the whole course. Delete resources after each exercise so you don't run out
-- You can usually use only the **US East (N. Virginia)** (`us-east-1`) and **US West (Oregon)** (`us-west-2`) regions. Use `us-east-1` instead of `eu-west-2` in the exercises
+- You can usually use only the **US East (N. Virginia)** (`us-east-1`) and **US West (Oregon)** (`us-west-2`) regions. Use `us-east-1` instead of `eu-north-1` in the exercises
 - You can't create IAM users or roles. When an exercise creates an IAM role or an instance profile, use the existing `LabRole` role or `LabInstanceProfile` instance profile instead
 - Some services aren't available in the Learner Lab. If a command fails with `AccessDenied` or `not authorized`, ask the course instructor
 - To use the AWS CLI on your own computer, copy the credentials from "AWS Details" → "AWS CLI" into `~/.aws/credentials`. They change with every lab session. AWS CloudShell in the AWS Console works without this step

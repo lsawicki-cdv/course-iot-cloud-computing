@@ -17,7 +17,7 @@ This is the AWS version of the [Azure IoT Hub exercise](../readme.md). You will 
 | VS Code "Start Monitoring Built-in Event Endpoint" | MQTT test client in the AWS Console |
 | Resource group | No direct equivalent - resources are deleted one by one |
 
-**Important**: This guide uses **Europe (London)** (`eu-west-2`) as the default region. The EC2 instance (t3.micro) and AWS IoT Core are Free Tier eligible (IoT Core: 500,000 messages per month; the simulator sends one message every 10 seconds). Delete all resources at the end of the exercise.
+**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region. The EC2 instance (t3.micro) and AWS IoT Core are Free Tier eligible (IoT Core: 500,000 messages per month; the simulator sends one message every 10 seconds). Delete all resources at the end of the exercise.
 
 ## Tested Environments
 - Ubuntu 26.04
@@ -101,7 +101,7 @@ Open **AWS CloudShell** (the terminal icon in the AWS Console's top bar).
 
 Set the AWS region (change if needed):
 ```bash
-REGION="eu-west-2"
+REGION="eu-north-1"
 ```
 
 Set the VM name:
@@ -188,7 +188,7 @@ Start PowerShell in AWS CloudShell by typing `pwsh`.
 
 Set the AWS region (change if needed):
 ```powershell
-$REGION="eu-west-2"
+$REGION="eu-north-1"
 ```
 
 Set the VM name:
@@ -355,7 +355,7 @@ Go back to **AWS CloudShell**.
 
 Set the AWS region:
 ```bash
-REGION="eu-west-2"
+REGION="eu-north-1"
 ```
 
 Set your device name (the thing name, also used as the MQTT client ID):
@@ -424,7 +424,7 @@ aws iot describe-endpoint --region $REGION --endpoint-type iot:Data-ATS --query 
 
 Set the AWS region:
 ```powershell
-$REGION="eu-west-2"
+$REGION="eu-north-1"
 ```
 
 Set your device name (the thing name, also used as the MQTT client ID):
@@ -525,7 +525,7 @@ client.tls_insecure_set(False)
 Update the connection settings to use your IoT Core endpoint and secure port:
 
 ```python
-mqtt_hub_hostname = "abcdefgh123456-ats.iot.eu-west-2.amazonaws.com"  # Your IoT Core endpoint
+mqtt_hub_hostname = "abcdefgh123456-ats.iot.eu-north-1.amazonaws.com"  # Your IoT Core endpoint
 mqtt_hub_port = 8883  # Secure MQTT port (MQTTS)
 ```
 

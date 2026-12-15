@@ -12,7 +12,7 @@ This is the AWS version of the [Azure Blob Storage task](../readme.md). It hosts
 | `https://<account>.z33.web.core.windows.net` (HTTPS) | `http://<bucket>.s3-website.<region>.amazonaws.com` (HTTP only) |
 | Resource group | No direct equivalent - the bucket is deleted with its files |
 
-**Important**: This guide uses **Europe (London)** (`eu-west-2`) as the default region. Amazon S3 is Free Tier eligible: 5 GB of storage, 20,000 GET and 2,000 PUT requests per month on accounts with the legacy Free Tier, or paid from your Free Tier credits on newer accounts. Two small HTML files cost a fraction of a cent. Delete the bucket at the end of the task.
+**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region. Amazon S3 is Free Tier eligible: 5 GB of storage, 20,000 GET and 2,000 PUT requests per month on accounts with the legacy Free Tier, or paid from your Free Tier credits on newer accounts. Two small HTML files cost a fraction of a cent. Delete the bucket at the end of the task.
 
 ### Key concepts
 
@@ -33,7 +33,7 @@ AWS CloudShell (Bash and PowerShell)
    **Option A: Using Bash (recommended)**
    1. Set the terminal environmental variables. The bucket name gets random numbers, because it must be globally unique
    ```bash
-      REGION="eu-west-2"  # Change to another region if needed
+      REGION="eu-north-1"  # Change to another region if needed
    ```
    ```bash
       BUCKET_NAME="mywebsite-$RANDOM$RANDOM"
@@ -114,7 +114,7 @@ AWS CloudShell (Bash and PowerShell)
    Start PowerShell in AWS CloudShell by typing `pwsh`.
    1. Set the terminal environmental variables (PowerShell syntax). The bucket name gets random numbers, because it must be globally unique
    ```powershell
-      $REGION="eu-west-2"  # Change to another region if needed
+      $REGION="eu-north-1"  # Change to another region if needed
    ```
    ```powershell
       $BUCKET_NAME="mywebsite-$(Get-Random -Maximum 999999999)"

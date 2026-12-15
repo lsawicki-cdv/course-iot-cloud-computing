@@ -11,7 +11,7 @@ This is the AWS version of the [Azure Virtual Machine Scale Set task](../readme.
 | Custom Script Extension | User data (set in the launch template) |
 | Resource group | No direct equivalent - resources are deleted one by one |
 
-**Important**: This guide uses **Europe (London)** (`eu-west-2`) as the default region and only Free Tier eligible resources: two t3.micro instances and one Application Load Balancer. Both use Free Tier hours (or credits) for every hour they run, so delete all resources at the end of the task.
+**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region and only Free Tier eligible resources: two t3.micro instances and one Application Load Balancer. Both use Free Tier hours (or credits) for every hour they run, so delete all resources at the end of the task.
 
 1. Open AWS CloudShell (the terminal icon in the AWS Console's top bar)
 2. Issue the following commands in **AWS CloudShell**
@@ -19,7 +19,7 @@ This is the AWS version of the [Azure Virtual Machine Scale Set task](../readme.
    **Option A: Using Bash (recommended)**
    1. Set the terminal environmental variables
    ```bash
-      REGION="eu-west-2"  # Change to another region if needed
+      REGION="eu-north-1"  # Change to another region if needed
    ```
    ```bash
       SCALE_SET_NAME="my-scale-set"
@@ -167,7 +167,7 @@ This is the AWS version of the [Azure Virtual Machine Scale Set task](../readme.
    Start PowerShell in AWS CloudShell by typing `pwsh`.
    1. Set the terminal environmental variables (PowerShell syntax)
    ```powershell
-      $REGION="eu-west-2"  # Change to another region if needed
+      $REGION="eu-north-1"  # Change to another region if needed
    ```
    ```powershell
       $SCALE_SET_NAME="my-scale-set"
@@ -332,7 +332,7 @@ This is the AWS version of the [Azure Virtual Machine Scale Set task](../readme.
    ```
    If deleting the target group fails with `ResourceInUse`, or deleting the security group fails with `DependencyViolation`, AWS is still removing the load balancer's listener or network interfaces. Wait a minute and try again.
 5. Do the same however using the AWS Console, not the AWS CLI
-   1. Region: Europe (London) (or another region), selected in the top-right corner of the Console
+   1. Region: Europe (Stockholm) (or another region), selected in the top-right corner of the Console
    2. Go to EC2 → Launch Templates → "Create launch template"
       1. Name: `my-scale-set-template`
       2. Image (AMI): Ubuntu Server 26.04 LTS

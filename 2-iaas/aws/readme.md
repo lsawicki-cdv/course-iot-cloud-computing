@@ -9,15 +9,15 @@ This is the AWS version of the [Azure Virtual Machine task](../readme.md). It us
 | Network security group (NSG) | Security group |
 | Custom Script Extension | User data |
 | Azure Cloud Shell | AWS CloudShell |
-| UK South (`uksouth`) | Europe (London) (`eu-west-2`) |
+| UK South (`uksouth`) | Europe (Stockholm) (`eu-north-1`) |
 
-**Important**: This guide uses **Europe (London)** (`eu-west-2`) as the default region and only Free Tier eligible resources. Remember to delete the resources at the end of the task, so you don't use up your Free Tier credits.
+**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region and only Free Tier eligible resources. Remember to delete the resources at the end of the task, so you don't use up your Free Tier credits.
 
 1. Create an EC2 instance from the AWS Console: https://console.aws.amazon.com/ec2/home#LaunchInstances:
-   1. Region: Europe (London) (or your allowed region), selected in the top-right corner of the Console
+   1. Region: Europe (Stockholm) (or your allowed region), selected in the top-right corner of the Console
    2. Name: `my-vm`
    3. Image (AMI): Ubuntu Server 26.04 LTS
-   4. Instance type: t3.micro (Free Tier eligible; use t2.micro if t3.micro isn't eligible in your region)
+   4. Instance type: t3.micro (Free Tier eligible)
    5. Key pair: Proceed without a key pair (we will connect using EC2 Instance Connect)
    6. Network settings: Allow SSH traffic from Anywhere (port 22)
    7. Click "Launch instance"
@@ -46,7 +46,7 @@ echo "<h1>Hello World from $(hostname -f)</h1>" | sudo tee /var/www/html/index.h
    **Option A: Using Bash (recommended)**
    1. Set the terminal environmental variables
    ```bash
-   REGION="eu-west-2"
+   REGION="eu-north-1"
    ```
    ```bash
    VM_NAME="my-vm"
@@ -133,7 +133,7 @@ echo "<h1>Hello World from $(hostname -f)</h1>" | sudo tee /var/www/html/index.h
    Start PowerShell in AWS CloudShell by typing `pwsh`.
    1. Set the terminal environmental variables (PowerShell syntax)
    ```powershell
-   $REGION="eu-west-2"
+   $REGION="eu-north-1"
    ```
    ```powershell
    $VM_NAME="my-vm"

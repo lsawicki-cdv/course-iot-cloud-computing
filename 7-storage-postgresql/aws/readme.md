@@ -2,7 +2,7 @@
 
 This is the AWS version of the [Azure Database for PostgreSQL exercise](../readme.md).
 
-**Important**: This guide uses **Europe (London)** (`eu-west-2`) as the default region. The DB instance used here (db.t3.micro, single-AZ, 20 GB of General Purpose storage) is Free Tier eligible: 750 hours per month on accounts with the legacy Free Tier, or paid from your Free Tier credits on newer accounts. A publicly accessible DB instance also uses a public IPv4 address, which can cost about $0.005 per hour. Delete all resources at the end of the exercise.
+**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region. The DB instance used here (db.t3.micro, single-AZ, 20 GB of General Purpose storage) is Free Tier eligible: 750 hours per month on accounts with the legacy Free Tier, or paid from your Free Tier credits on newer accounts. A publicly accessible DB instance also uses a public IPv4 address, which can cost about $0.005 per hour. Delete all resources at the end of the exercise.
 
 In this exercise, you will set up your own **PostgreSQL** database server in AWS, connect to it from the terminal and from Python, and store IoT sensor readings in it.
 
@@ -48,7 +48,7 @@ AWS CloudShell (Bash and PowerShell)
    ```
    2. Set the terminal environmental variables. Choose your own admin password: 8-128 characters, without `/`, `'`, `"`, `@` and spaces
    ```bash
-      REGION="eu-west-2"  # Change to another region if needed
+      REGION="eu-north-1"  # Change to another region if needed
    ```
    ```bash
       DB_INSTANCE_ID="iot-postgres"
@@ -140,7 +140,7 @@ AWS CloudShell (Bash and PowerShell)
    ```
    2. Set the terminal environmental variables (PowerShell syntax). Choose your own admin password: 8-128 characters, without `/`, `'`, `"`, `@` and spaces
    ```powershell
-      $REGION="eu-west-2"  # Change to another region if needed
+      $REGION="eu-north-1"  # Change to another region if needed
    ```
    ```powershell
       $DB_INSTANCE_ID="iot-postgres"

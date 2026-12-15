@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Variables
-REGION="eu-west-2"
+REGION="eu-north-1"
 DB_INSTANCE_ID="iot-postgres"
 ADMIN_USER="iotadmin"
 ADMIN_PASSWORD="<your-password>"

@@ -2,7 +2,7 @@
 
 This is the AWS version of the [Azure Cosmos DB exercise](../readme.md).
 
-**Important**: This guide uses **Europe (London)** (`eu-west-2`) as the default region. DynamoDB is Free Tier eligible: 25 GB of storage and 25 read and 25 write capacity units in provisioned mode per region. The table in this exercise uses 5 of each. Delete the table at the end of the exercise.
+**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region. DynamoDB is Free Tier eligible: 25 GB of storage and 25 read and 25 write capacity units in provisioned mode per region. The table in this exercise uses 5 of each. Delete the table at the end of the exercise.
 
 ## Developing a Python app using Amazon DynamoDB
 Amazon DynamoDB is a serverless NoSQL database. Like Azure Cosmos DB for NoSQL, it stores items without a fixed schema: two items in the same table can have different fields. Every item has a primary key, and DynamoDB spreads the items across partitions by the partition key. This sample shows you how to use DynamoDB to store and access data from a Python application with the AWS SDK for Python (`boto3`). It does the same steps as the Azure sample: create, read, query, replace, upsert and delete items.
@@ -36,7 +36,7 @@ Python 3.9 (the version in AWS CloudShell) with `boto3` 1.42
    **Option A: Using Bash (recommended)**
    1. Set the terminal environmental variables
    ```bash
-      REGION="eu-west-2"  # Change to another region if needed
+      REGION="eu-north-1"  # Change to another region if needed
    ```
    ```bash
       TABLE_NAME="my-super-table"
@@ -62,7 +62,7 @@ Python 3.9 (the version in AWS CloudShell) with `boto3` 1.42
    **Option B: Using PowerShell**
    1. Set the terminal environmental variables (PowerShell syntax)
    ```powershell
-      $REGION="eu-west-2"  # Change to another region if needed
+      $REGION="eu-north-1"  # Change to another region if needed
    ```
    ```powershell
       $TABLE_NAME="my-super-table"

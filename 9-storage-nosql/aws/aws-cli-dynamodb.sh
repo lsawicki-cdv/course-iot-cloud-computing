@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Variables
-REGION="eu-west-2"
+REGION="eu-north-1"
 TABLE_NAME="my-super-table"
 
 # Create a table with the partition key "partitionKey" and the sort key "id" (Free Tier: provisioned mode)

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Variables
-REGION="eu-west-2"
+REGION="eu-north-1"
 CONTAINER_NAME="my-container-test"
 REPOSITORY_NAME="my-custom-app"
 IMAGE_TAG="1.0.0"

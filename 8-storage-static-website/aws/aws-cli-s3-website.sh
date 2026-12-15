@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Variables
-REGION="eu-west-2"
+REGION="eu-north-1"
 BUCKET_NAME="mywebsite-$RANDOM$RANDOM"
 
 # Create a bucket

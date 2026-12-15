@@ -12,14 +12,14 @@ This is the AWS version of the [Azure Container Instance task](../readme.md). It
 | `--dns-name-label` (DNS name of the container) | Public IP address of the task |
 | Resource group | No direct equivalent - resources are deleted one by one |
 
-**Important**: This guide uses **Europe (London)** (`eu-west-2`) as the default region. The EC2 instance (t3.micro) and the ECR repository (up to 500 MB) are Free Tier eligible. **ECS on Fargate is not in the legacy Free Tier**: on accounts created after July 2025 it is paid from your Free Tier credits, on older accounts it costs about $0.01 per hour for this task (0.25 vCPU, 0.5 GB). Stop the task and delete all resources at the end of the task.
+**Important**: This guide uses **Europe (Stockholm)** (`eu-north-1`) as the default region. The EC2 instance (t3.micro) and the ECR repository (up to 500 MB) are Free Tier eligible. **ECS on Fargate is not in the legacy Free Tier**: on accounts created after July 2025 it is paid from your Free Tier credits, on older accounts it costs about $0.01 per hour for this task (0.25 vCPU, 0.5 GB). Stop the task and delete all resources at the end of the task.
 
 1. Issue the following commands in **AWS CloudShell** (the terminal icon in the AWS Console's top bar)
 
    **Option A: Using Bash (recommended)**
    1. Set the terminal environmental variables
    ```bash
-      REGION="eu-west-2"  # Change to another region if needed
+      REGION="eu-north-1"  # Change to another region if needed
    ```
    ```bash
       VM_NAME="my-vm-docker"
@@ -108,7 +108,7 @@ This is the AWS version of the [Azure Container Instance task](../readme.md). It
    Start PowerShell in AWS CloudShell by typing `pwsh`.
    1. Set the terminal environmental variables (PowerShell syntax)
    ```powershell
-      $REGION="eu-west-2"  # Change to another region if needed
+      $REGION="eu-north-1"  # Change to another region if needed
    ```
    ```powershell
       $VM_NAME="my-vm-docker"
@@ -246,7 +246,7 @@ This is the AWS version of the [Azure Container Instance task](../readme.md). It
 6. Push the Docker image to the repository. In **the SSH of the Virtual Machine** issue the following commands
    1. Set the terminal environmental variables
    ```bash
-      REGION="eu-west-2"  # Change to another region if needed
+      REGION="eu-north-1"  # Change to another region if needed
    ```
    ```bash
       REPOSITORY_NAME="my-custom-app"
