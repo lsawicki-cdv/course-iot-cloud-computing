@@ -22,7 +22,7 @@ SCRIPT_TIMEOUT = 600
 DEPLOY_TIMEOUT = 660  # above the shim's 600 s, so the shim records the timeout first
 TERRAFORM_TIMEOUT = 600
 STEP_TIMEOUT = 300
-REGION = 'eu-west-2'
+REGION = 'eu-north-1'
 EMULATOR_ACCOUNT = '000000000000'
 ENDPOINT = re.compile(r'https://127\.0\.0\.1:[0-9]+/?')
 # Variables that would let a child process reach a real AWS account.

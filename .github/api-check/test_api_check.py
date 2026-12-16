@@ -44,7 +44,7 @@ def test_mask_values():
 
 
 def test_mask_leaves_plain_text():
-    assert common.mask('aws s3 ls --region eu-west-2') == 'aws s3 ls --region eu-west-2'
+    assert common.mask('aws s3 ls --region eu-north-1') == 'aws s3 ls --region eu-north-1'
 
 
 def raw_argv(argv):
@@ -55,11 +55,11 @@ def raw_argv(argv):
 def test_raw_log_masks_each_element_and_keeps_unbalanced_quotes():
     argv = ['ssm', 'put-parameter', '--value', "TOKEN='x", '--master-user-password', 'p w',
             '--db-password=abc', '--environment', 'Variables={API_KEY=k1,OTHER=v}',
-            'https://x/api?code=k', '--region', 'eu-west-2']
+            'https://x/api?code=k', '--region', 'eu-north-1']
     assert raw_argv(argv) == [
         'ssm', 'put-parameter', '--value', 'TOKEN=***', '--master-user-password', '***',
         '--db-password=***', '--environment', 'Variables={API_KEY=***,OTHER=v}',
-        'https://x/api?code=***', '--region', 'eu-west-2']
+        'https://x/api?code=***', '--region', 'eu-north-1']
 
 
 def test_results_last_row_wins():
@@ -727,7 +727,7 @@ def test_curl_shim_passes_allowed_urls(shim_env, url):
 
 @pytest.mark.parametrize('url', [
     'http://203.0.113.5',
-    'https://abc.execute-api.eu-west-2.amazonaws.com/x?code=k',
+    'https://abc.execute-api.eu-north-1.amazonaws.com/x?code=k',
     'https://raw.githubusercontent.com.evil.example/lsawicki-cdv/course-iot-cloud-computing/x',
     'https://checkip.amazonaws.com@203.0.113.5/',
     'https://raw.githubusercontent.com/other/repo/x',
@@ -1142,7 +1142,7 @@ def test_script_runs_in_archive_copy_with_shims_and_line_numbers(aws_env, monkey
     assert work.endswith('2-iaas/aws') and not work.startswith(str(repo))
     assert (out / 'stdin').read_text().strip() == '/dev/null'
     region, real_aws, first = (out / 'env').read_text().split()
-    assert region == 'eu-west-2' and real_aws.endswith('/bin/aws') and first.endswith('api-check/shims')
+    assert region == 'eu-north-1' and real_aws.endswith('/bin/aws') and first.endswith('api-check/shims')
     assert not (out / 'b-ran').exists()
     assert result_statuses()[0] == ('2-iaas/aws/a.sh', 'pending')
     rows = common.read_rows()

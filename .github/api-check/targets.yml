@@ -41,6 +41,6 @@ aws:
   - {exercise: '13', kind: cloudformation, directory: 13-iac-iot-routing, working_directory: aws, template: template.yaml, stack_name: cloud-computing-iot-core, capabilities: [CAPABILITY_IAM], parameters: {ProjectName: contoso}}
   - {exercise: '14', kind: terraform, directory: 14-iaas-terraform, working_directory: aws}
   - {exercise: '15', kind: terraform, directory: 15-iot-terraform, working_directory: aws}
-  - {exercise: '18', kind: terraform, directory: 18-timescaledb-terraform, working_directory: aws, variables: {allowed_cidr: '203.0.113.10/32', region: eu-west-2}}
+  - {exercise: '18', kind: terraform, directory: 18-timescaledb-terraform, working_directory: aws, variables: {allowed_cidr: '203.0.113.10/32'}}
   - {exercise: '12', kind: cfn-lint, directory: 12-iac-serverless-functions, template: aws/template.yaml}
   - {exercise: '13', kind: cfn-lint, directory: 13-iac-iot-routing, template: aws/template.yaml}
