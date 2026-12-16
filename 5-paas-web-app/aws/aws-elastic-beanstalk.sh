@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Variables
-REGION="eu-west-2"
+REGION="eu-north-1"
 APP_NAME="flask-webapp"
 ENV_NAME="flask-webapp-env"
 SIZE="t3.micro"
