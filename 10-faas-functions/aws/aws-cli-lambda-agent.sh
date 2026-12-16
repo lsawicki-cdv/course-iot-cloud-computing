@@ -34,7 +34,9 @@ aws iam attach-role-policy \
   --role-name ${FUNCTION_NAME}-role \
   --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
 
-# Package and create the function (wait 10 seconds and retry if the role isn't ready yet)
+sleep 10  # Wait until the new role is ready
+
+# Package and create the function
 zip hello.zip lambda_function.py
 
 aws lambda create-function \
@@ -107,6 +109,8 @@ aws iam put-role-policy \
   --role-name ${AGENT_FUNCTION_NAME}-role \
   --policy-name invoke-model \
   --policy-document file://bedrock-policy.json
+
+sleep 10  # Wait until the new role is ready
 
 # Package the agent together with the shared tools and create the function
 zip agent.zip agent_function.py sensor_tools.py

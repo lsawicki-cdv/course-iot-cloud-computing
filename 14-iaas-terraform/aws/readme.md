@@ -411,7 +411,7 @@ terraform apply main.destroy.tfplan
 
 (Add `-var region=<region>` to the `plan` if you used another region.) Wait about 30 seconds. All 10 resources are deleted, including `ssh-key.pem`.
 
-**Verify cleanup** - nothing should be listed:
+**Verify cleanup** (`--region` must match your region) - nothing should be listed:
 
 ```bash
 aws ec2 describe-vpcs --region eu-north-1 --filters "Name=tag:Project,Values=terraform-vm" --query "Vpcs[].VpcId" --output text

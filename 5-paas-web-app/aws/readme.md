@@ -6,7 +6,7 @@ This is the AWS version of the [Azure App Service task](../readme.md).
 
 In this exercise, you will deploy a small Python web app to a Platform as a Service (PaaS). In exercises 2-4 you created and configured virtual machines yourself (IaaS). With PaaS you only give AWS your code: it creates the servers, installs Python and your packages, starts the app and gives it an address.
 
-AWS Elastic Beanstalk deploys the code from the terminal, like `az webapp deploy`, onto an EC2 virtual machine that it creates and manages for you. You can still see (and connect to) that virtual machine.
+AWS Elastic Beanstalk deploys the code from the terminal, like `az webapp deploy`, onto an EC2 virtual machine that it creates and manages for you. You can still see that virtual machine in the EC2 Console.
 
 The app is the same Flask sample as in the Azure version:
 - `app.py` - the Flask app with two pages: `/` shows a form, `/hello` greets the name sent from the form
@@ -115,12 +115,12 @@ AWS CloudShell (Bash and PowerShell)
    1. Overview: the health, the platform (Python 3.11 on Amazon Linux 2023) and the running version
    2. Events: what `eb create` and `eb deploy` did, step by step
    3. Configuration → Capacity: the "Single instance" environment type and the t3.micro instance type
-   4. EC2 → Instances: the virtual machine Elastic Beanstalk created for you. You can see it and connect to it
+   4. EC2 → Instances: the virtual machine Elastic Beanstalk created for you
    5. Applications → `flask-webapp` → Application versions: every version you deployed
 8. Delete the environment and the application (it takes a few minutes)
    ```bash
    eb terminate flask-webapp-env --all --force
    ```
-   Elastic Beanstalk keeps the uploaded app versions in an S3 bucket named `elasticbeanstalk-eu-north-1-<account-id>`. They take little space, but you can delete the bucket in the S3 Console.
+   Elastic Beanstalk keeps the uploaded app versions in an S3 bucket named `elasticbeanstalk-eu-north-1-<account-id>`. They take little space, but you can delete the bucket in the S3 Console: empty it first, then delete its bucket policy (Permissions → Bucket policy → Delete), because the policy blocks deleting the bucket.
 
 The sample app comes from [Azure-Samples/msdocs-python-flask-webapp-quickstart](https://github.com/Azure-Samples/msdocs-python-flask-webapp-quickstart) (MIT license, see `LICENSE.md`).
