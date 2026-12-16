@@ -53,5 +53,8 @@ In case of issues with setting up your own PC (or a school's PC) try development
 - [AWS Documentation](https://docs.aws.amazon.com/)
 - [AWS IoT Core Documentation](https://docs.aws.amazon.com/iot/)
 
+## License
+The course material is available under the [MIT License](LICENSE). Third-party files keep their own terms: the sample app in exercise 5 comes from Microsoft ([MIT License](5-paas-web-app/LICENSE.md)), and the product logos and CA certificates belong to their owners.
+
 ## Contact
 For any queries, please contact the course instructor at [lukasz.sawicki@cdv.pl](mailto:lukasz.sawicki@cdv.pl).
