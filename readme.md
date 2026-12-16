@@ -27,7 +27,7 @@ Exercises with an AWS version:
 - 2 - IaaS (Virtual Machine / EC2)
 - 3 - IaaS scale set (Virtual Machine Scale Set / Auto Scaling group)
 - 4 - Containers (Container Instances / ECS on Fargate)
-- 5 - PaaS web app (App Service / App Runner or Elastic Beanstalk)
+- 5 - PaaS web app (App Service / Elastic Beanstalk)
 - 6 - IoT over MQTT (IoT Hub / IoT Core)
 - 7 - PostgreSQL database (Azure Database for PostgreSQL / Amazon RDS)
 - 8 - Static website (Blob Storage / Amazon S3)
