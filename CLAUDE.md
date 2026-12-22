@@ -19,6 +19,8 @@ Exercises build on each other roughly in this order:
 
 Device simulators (`simple_mqtt_device_simulator.py` in 6, `simple_azure_device_simulator.py` in 13/15, `device_simulator_x509.py` in 16) are reused across exercises, which refer back to earlier ones.
 
+`case-studies-iot-platforms/` is not a numbered exercise: it holds instructor-led demos (ThingsBoard and SUPLA in Docker, and `any-lock-ai-demo/` with prompts and an example result). It is Docker- or AWS-only, so the Azure conventions below don't apply. `any-lock-ai-demo/demo1/CLAUDE.md` is part of the demo, not guidance for this repo.
+
 ## Running things
 
 Everything runs per exercise, from inside its directory, in its own virtualenv:

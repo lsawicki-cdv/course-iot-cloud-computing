@@ -1,0 +1,76 @@
+# Any Lock - virtual SUPLA device for the classroom demo.
+# Channel ORDER matters: SUPLA numbers channels 0,1,2... and refuses a device
+# whose channel list changed. Only append new channels at the end.
+name: "Any Lock Hub (virtual)"
+log_level: info
+state_files_path: "/supla-device/state"
+
+# 2 = do not verify the server certificate.
+# Needed only because the local supla-docker server uses a self-signed cert.
+security_level: 2
+
+supla:
+  server: "localhost"        # supla-server from supla-docker (port 2016, TLS)
+  mail: "student@anylock.local"   # must match the account created with supla:user:create
+  proto: 23
+
+channels:
+  # 0 - the lock itself: a relay with the "door lock" function
+  - type: VirtualRelay
+    default_function: door_lock
+    initial_state: restore
+    initial_caption: "Front door lock"
+
+  # 1 - corridor light, controllable from the web/mobile app
+  - type: VirtualRelay
+    default_function: light_switch
+    initial_state: restore
+    initial_caption: "Corridor light"
+
+  # 2 - door contact: toggles open/closed every 30 s
+  - type: BinaryParsed
+    default_function: opening_door
+    initial_caption: "Front door contact"
+    state: 0
+    source:
+      type: Cmd
+      command: "echo $(( $(date +%s) / 30 % 2 ))"
+    parser:
+      type: Simple
+      refresh_time_ms: 2000
+
+  # 3 - indoor temperature + humidity (random around 21 C / 45 %)
+  - type: ThermHygroMeterParsed
+    initial_caption: "Hallway climate"
+    temperature: 0
+    humidity: 1
+    source:
+      type: Cmd
+      command: "awk 'BEGIN{srand(); printf \"%.1f\\n%.0f\\n\", 20.5+rand()*1.5, 42+rand()*6}'"
+    parser:
+      type: Simple
+      refresh_time_ms: 10000
+
+  # 4 - outdoor thermometer: slow sine wave between 0 and 10 C
+  - type: ThermometerParsed
+    initial_caption: "Outdoor temperature"
+    temperature: 0
+    source:
+      type: Cmd
+      command: "awk -v t=$(date +%s) 'BEGIN{printf \"%.1f\\n\", 5+5*sin(t/600)}'"
+    parser:
+      type: Simple
+      refresh_time_ms: 10000
+
+  # 5 - energy meter of the lock controller (Wh grows with time)
+  - type: ImpulseCounterParsed
+    default_function: electricity_meter
+    default_impulses_per_unit: 1000
+    initial_caption: "Lock controller energy"
+    counter: 0
+    source:
+      type: Cmd
+      command: "echo $(( ($(date +%s) - 1767225600) / 36 ))"
+    parser:
+      type: Simple
+      refresh_time_ms: 10000

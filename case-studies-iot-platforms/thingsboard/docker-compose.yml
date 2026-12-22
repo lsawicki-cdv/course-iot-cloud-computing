@@ -1,0 +1,62 @@
+# ThingsBoard Community Edition 4.3.1.9 (last Apache-2.0 release) + Any Lock dummy data.
+#
+# First time only (creates the database schema and the demo tenant/users):
+#   docker compose run --rm -e INSTALL_TB=true -e LOAD_DEMO=true thingsboard-ce
+# Then:
+#   docker compose up -d            -> UI on http://localhost:8080
+#
+# Based on the official compose file from thingsboard.io (in-memory queue, PostgreSQL).
+
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: thingsboard
+      POSTGRES_PASSWORD: postgres          # local demo only
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d thingsboard"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  thingsboard-ce:
+    image: thingsboard/tb-node:4.3.1.9
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"        # web UI + REST API
+      - "7070:7070"        # edge RPC
+      - "1883:1883"        # MQTT
+      - "8883:8883"        # MQTT over TLS
+      - "5683-5688:5683-5688/udp"   # CoAP / LwM2M
+    environment:
+      TB_SERVICE_ID: tb-ce-node
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/thingsboard
+      SPRING_DATASOURCE_PASSWORD: postgres
+      JAVA_OPTS: "-Xms512M -Xmx1536M"
+    volumes:
+      - tb-logs:/var/log/thingsboard
+
+  # Any Lock: creates 12 locks, alarm rules and a dashboard, then simulates them over MQTT.
+  anylock-sim:
+    build: ./anylock
+    restart: unless-stopped
+    depends_on:
+      - thingsboard-ce
+    environment:
+      TB_URL: http://thingsboard-ce:8080
+      TB_MQTT_HOST: thingsboard-ce
+      TB_USER: tenant@thingsboard.org
+      TB_PASSWORD: tenant
+      DEVICES_FILE: /tmp/devices.json
+      PERIOD_S: "5"
+      FORCED_EVERY_S: "240"
+
+volumes:
+  postgres-data:
+  tb-logs:

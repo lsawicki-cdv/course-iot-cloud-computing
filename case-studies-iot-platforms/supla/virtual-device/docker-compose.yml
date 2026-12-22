@@ -1,0 +1,11 @@
+# Virtual "Any Lock Hub" device for a local SUPLA server (supla-docker).
+# Host networking lets the device reach the SUPLA server on localhost:2016.
+services:
+  anylock-supla-device:
+    build: .
+    container_name: anylock-supla-device
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./conf:/supla-device/conf:ro
+      - ./state:/supla-device/state     # GUID/AuthKey live here: keep it to keep the device identity

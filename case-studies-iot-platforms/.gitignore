@@ -1,0 +1,4 @@
+thingsboard/anylock/devices.json
+supla/supla-docker/
+supla/virtual-device/state/*
+!supla/virtual-device/state/.gitkeep

@@ -41,6 +41,10 @@ Exercises with an AWS version:
 - 16 - IoT device certificates (IoT Hub X.509 / IoT Core, own certificate registered without a CA)
 - 18 - TimescaleDB on a virtual machine with Terraform (Azure VM / Amazon EC2, with a shared Docker Compose stack)
 
+## Case studies
+
+[case-studies-iot-platforms](case-studies-iot-platforms/readme.md) shows complete IoT platforms with a simulated smart-lock company, Any Lock: ThingsBoard and SUPLA running locally in Docker, and an AWS event pipeline built with an AI coding agent.
+
 ## Remote development over SSH using Visual Studio Code
 
 In case of issues with setting up your own PC (or a school's PC) try development on a Virtual Machine using the following tutorial: https://code.visualstudio.com/docs/remote/ssh-tutorial
